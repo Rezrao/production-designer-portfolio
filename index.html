@@ -27,7 +27,7 @@
   header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
   .bar { max-width: 1100px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.15rem; }
-  nav { display: flex; gap: 24px; font-size: .95rem; color: var(--muted); }
+  nav { display: flex; gap: 24px; font-size: .95rem; color: var(--muted); flex-wrap: wrap; }
   nav a:hover { color: var(--ink); }
 
   /* ---------- Intro ---------- */
@@ -78,6 +78,29 @@
   .wide { grid-column: span 2; }
   @media (max-width: 560px) { .wide { grid-column: span 1; } }
 
+  /* ---------- Carousel ---------- */
+  .carousel { position: relative; max-width: 420px; margin: 0 auto; }
+  .car-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-radius: 10px; border: 1px solid var(--line); scrollbar-width: none; background: #e8eaee;
+  }
+  .car-track::-webkit-scrollbar { display: none; }
+  .car-track img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: center; }
+  .car-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
+    border: 0; border-radius: 50%; background: rgba(20,22,26,.6); color: #fff;
+    font-size: 24px; line-height: 1; cursor: pointer;
+  }
+  .car-btn:hover { background: rgba(20,22,26,.85); }
+  .car-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .car-btn.prev { left: 10px; }
+  .car-btn.next { right: 10px; }
+  .car-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+  .car-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .car-dots span.active { background: var(--ink); }
+  .car-caption { margin: 14px auto 0; max-width: 420px; font-size: .9rem; color: var(--muted); text-align: center; }
+  .car-caption strong { color: var(--ink); font-weight: 600; }
+
   /* ---------- Before / after slider ---------- */
   .ba {
     --pos: 50%;
@@ -126,11 +149,11 @@
   .btn { display: inline-block; margin-top: 18px; background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 600; }
   .btn:hover { background: var(--accent); }
   footer { max-width: 1100px; margin: 0 auto; padding: 32px 24px 56px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
- 
- .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-top: 18px; background: #0A66C2; color: #fff; border-radius: 8px; }
-.icon-btn:hover { background: #004182; }
-.icon-btn svg { width: 22px; height: 22px; fill: currentColor; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-top: 18px; background: #0A66C2; color: #fff; border-radius: 8px; }
+  .icon-btn:hover { background: #004182; }
+  .icon-btn svg { width: 22px; height: 22px; fill: currentColor; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .car-track { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -140,11 +163,12 @@
     <a class="logo" href="#top">Khurram Hameed</a>
     <nav aria-label="Main">
       <a href="#feed">Feed ads</a>
+      <a href="#carousel">Carousel</a>
       <a href="#story">Story ads</a>
       <a href="#cleanup">Retouching</a>
       <a href="#video">Video</a>
       <a href="#contact">Contact</a>
-       <a href="archive.html">More designs</a>
+      <a href="archive.html">More designs</a>
     </nav>
   </div>
 </header>
@@ -187,6 +211,28 @@
     </div>
   </section>
 
+  <!-- ===== SECTION 1b: Carousel ads =====
+       Needs pictures/carousel1-01.png ... carousel1-06.png (1080x1350) -->
+  <section id="carousel">
+    <h2>Carousel ads</h2>
+    <p class="sub">Multi-slide 4:5 carousels for Meta and Instagram. Swipe to see all 6 slides.</p>
+
+    <div class="carousel" id="car1">
+      <div class="car-track">
+        <img src="pictures/carousel1-01.png" alt="Slide 1: Nightly glow routine, nourishing face oil" loading="lazy">
+        <img src="pictures/carousel1-02.png" alt="Slide 2: Dry, tired skin? You're not alone." loading="lazy">
+        <img src="pictures/carousel1-03.png" alt="Slide 3: Meet Lumi" loading="lazy">
+        <img src="pictures/carousel1-04.png" alt="Slide 4: Soft. Glowing. Nourished." loading="lazy">
+        <img src="pictures/carousel1-05.png" alt="Slide 5: 20% off this week" loading="lazy">
+        <img src="pictures/carousel1-06.png" alt="Slide 6: Better skin starts here. Shop now." loading="lazy">
+      </div>
+      <button class="car-btn prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <button class="car-btn next" type="button" aria-label="Next slide">&#8250;</button>
+      <div class="car-dots" aria-hidden="true"></div>
+    </div>
+    <p class="car-caption"><strong>Skincare concept carousel</strong>, 1080×1350. Layout and typography by me; photo from [source].</p>
+  </section>
+
   <!-- ===== SECTION 2: 9:16 story ads ===== -->
   <section id="story">
     <h2>Story and Reels ads</h2>
@@ -218,15 +264,15 @@
   </section>
 
   <!-- ===== SECTION 3:Retouching (before/after slider) =====
-       before = pictures/230.png, after = pictures/231.jpg
+       before = pictures/before.jpg, after = pictures/after.jpg
        Both images must be the same size and shape, or the slider will not line up. -->
   <section id="cleanup">
     <h2>Photo retouching</h2>
     <p class="sub">Remove wall marks and stains, and correct color. Drag to compare.</p>
 
     <div class="ba" id="ba">
-     <img src="pictures/after.jpg" alt=" After: clean wall and corrected color">
-<img class="ba-before" src="pictures/before.jpg" alt="Before: original photo with wall marks">
+      <img src="pictures/after.jpg" alt=" After: clean wall and corrected color">
+      <img class="ba-before" src="pictures/before.jpg" alt="Before: original photo with wall marks">
       <span class="ba-tag l">Before</span>
       <span class="ba-tag r">After</span>
       <div class="ba-line"></div>
@@ -294,6 +340,23 @@
   const ba = document.getElementById('ba');
   ba.querySelector('input').addEventListener('input', e => {
     ba.style.setProperty('--pos', e.target.value + '%');
+  });
+
+  // Carousel (arrows, swipe, dots)
+  document.querySelectorAll('.carousel').forEach(car => {
+    const track = car.querySelector('.car-track');
+    const dots = car.querySelector('.car-dots');
+    const count = track.children.length;
+    for (let i = 0; i < count; i++) dots.appendChild(document.createElement('span'));
+    const update = () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      [...dots.children].forEach((d, k) => d.classList.toggle('active', k === i));
+    };
+    const go = step => track.scrollBy({ left: step * track.clientWidth });
+    car.querySelector('.prev').addEventListener('click', () => go(-1));
+    car.querySelector('.next').addEventListener('click', () => go(1));
+    track.addEventListener('scroll', update, { passive: true });
+    update();
   });
 </script>
 </body>
