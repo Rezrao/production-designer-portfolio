@@ -20,6 +20,8 @@ const myGalleryFiles = [
 "contact.png",
 "logo.png",
 "hero.png",
+".final 2.png",
+  "blue 2.png",
 "wellcome.png",
 "project-1.png",
 "service.png",
