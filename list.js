@@ -1,5 +1,6 @@
 const myGalleryFiles = [
 "1.png",
+"feed3.png",
 "122.mp4",
 "132.jpg",
 "133.png",
